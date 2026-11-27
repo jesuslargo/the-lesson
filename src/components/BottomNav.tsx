@@ -1,32 +1,30 @@
 import { NavLink } from 'react-router-dom'
+import { Bookmark, BookOpen, Flag, PlayCircle, UserRound, type LucideIcon } from 'lucide-react'
 
-const tabs = [
-  { to: '/plan', label: 'Plan' },
-  { to: '/library', label: 'Library' },
-  { to: '/books', label: 'Books' },
-  { to: '/saves', label: 'Saves' },
-  { to: '/you', label: 'You' },
+const tabs: { to: string; label: string; icon: LucideIcon }[] = [
+  { to: '/plan', label: 'Plan', icon: Flag },
+  { to: '/library', label: 'Library', icon: PlayCircle },
+  { to: '/books', label: 'Books', icon: BookOpen },
+  { to: '/saves', label: 'Saves', icon: Bookmark },
+  { to: '/you', label: 'You', icon: UserRound },
 ]
 
 export function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-paper border-t border-paper-3 z-40 safe-bottom">
-      <div className="flex items-stretch justify-around h-[4.25rem]">
-        {tabs.map(({ to, label }) => (
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white/95 backdrop-blur border-t border-line z-40 safe-bottom">
+      <div className="flex items-stretch justify-around h-16">
+        {tabs.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `flex flex-1 items-center justify-center text-[13px] font-medium tracking-wide min-h-12 ${
-                isActive ? 'text-ink' : 'text-ink-soft/70'
+              `flex flex-1 flex-col items-center justify-center gap-1 min-h-12 text-small font-medium ${
+                isActive ? 'text-green' : 'text-ink-2'
               }`
             }
           >
-            {({ isActive }) => (
-              <span className={`px-1 border-b-2 pb-0.5 ${isActive ? 'border-gold' : 'border-transparent'}`}>
-                {label}
-              </span>
-            )}
+            <Icon aria-hidden size={22} strokeWidth={1.5} />
+            {label}
           </NavLink>
         ))}
       </div>

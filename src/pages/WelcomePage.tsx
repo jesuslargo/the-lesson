@@ -8,7 +8,7 @@ export function WelcomePage() {
   if (state.onboarded) return <Navigate to="/plan" replace />
 
   return (
-    <div className="relative min-h-dvh bg-olive-deep text-cream">
+    <div className="relative min-h-dvh bg-night text-white">
       <picture>
         <source
           type="image/webp"
@@ -21,33 +21,24 @@ export function WelcomePage() {
           className="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
         />
       </picture>
+      {/* Legibility scrim only (not decorative): keeps the photo clean up top, darkens behind the text */}
       <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(to bottom, rgba(28,30,20,0.42) 0%, rgba(28,30,20,0.12) 28%, rgba(28,30,20,0.28) 48%, rgba(28,30,20,0.82) 74%, rgba(28,30,20,0.95) 100%)',
-        }}
+        className="absolute inset-x-0 bottom-0 h-[62%]"
+        style={{ background: 'linear-gradient(to bottom, rgba(11,11,12,0) 0%, rgba(11,11,12,0.72) 45%, rgba(11,11,12,0.92) 100%)' }}
       />
       <div className="relative z-10 flex min-h-dvh flex-col px-6 pb-8 safe-top">
-        <div className="pt-14">
-          <Wordmark light size="lg" />
+        <div className="pt-16">
+          <Wordmark className="h-8 text-white" />
         </div>
         <div className="mt-auto">
-          <h1 className="font-serif text-[40px] leading-[1.1] text-cream">
-            A plan for getting better. Not another feed of tips.
-          </h1>
-          <p className="mt-4 text-[18px] leading-relaxed text-cream/90">
+          <h1 className="t-display text-white">A plan for getting better. Not another feed of tips.</h1>
+          <p className="mt-4 text-body text-white/80">
             Tell us your handicap and your typical misses. We’ll point you to the right coaches and the right books.
           </p>
-          <Link
-            to="/onboarding"
-            className="mt-8 flex items-center justify-center min-h-14 rounded-full bg-cream text-ink text-[18px] font-semibold"
-          >
+          <Link to="/onboarding" className="btn-primary btn-lg mt-8">
             Get started
           </Link>
-          <p className="mt-5 text-[13px] leading-relaxed text-cream/70">
-            Photo: Jesse Long, Sonoma Golf Club, hole 6.
-          </p>
+          <p className="mt-4 text-small text-white/80">Photo: Jesse Long, Sonoma Golf Club, hole 6.</p>
         </div>
       </div>
     </div>

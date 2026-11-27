@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
+import { Check as CheckIcon } from 'lucide-react'
 import { Wordmark } from '../components/Wordmark'
 import { MISSES } from '../data/catalog'
 import { useAppState } from '../context/AppState'
@@ -65,22 +66,24 @@ export function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-paper px-5 pb-10 safe-top">
-      <div className="pt-8">
-        <Wordmark size="sm" />
-        <p className="mt-4 text-[13px] uppercase tracking-[0.14em] text-ink-soft">
-          Step {step} of 2
-        </p>
+    <div className="screen">
+      <div className="flex items-center justify-between">
+        <Wordmark className="h-5 text-ink" />
+        <p className="kicker">Step {step} of 2</p>
+      </div>
+      <div className="mt-6 grid grid-cols-2 gap-2" aria-hidden>
+        <span className="h-1 rounded-full bg-green" />
+        <span className={`h-1 rounded-full ${step === 2 ? 'bg-green' : 'bg-line'}`} />
       </div>
 
       {step === 1 ? (
-        <div className="mt-4">
-          <h1 className="font-serif text-[34px] leading-tight text-ink">What’s your handicap?</h1>
-          <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">
+        <div className="mt-12">
+          <h1 className="t-title">What’s your handicap?</h1>
+          <p className="t-body mt-4">
             Type the index from your GHIN app. We don’t connect to GHIN yet — you enter it by hand. You can change it later.
           </p>
 
-          <div className="mt-6 flex gap-2">
+          <div className="mt-8 grid grid-cols-2 gap-2 rounded-full bg-subtle p-1" role="group" aria-label="Do you have a GHIN index?">
             <button
               type="button"
               onClick={() => {
@@ -88,8 +91,8 @@ export function OnboardingPage() {
                 setEstimate(null)
                 setError('')
               }}
-              className={`flex-1 min-h-12 rounded-full text-[16px] font-medium border ${
-                hasGhin ? 'bg-ink text-cream border-ink' : 'bg-transparent text-ink border-ink/20'
+              className={`min-h-12 rounded-full text-body font-medium transition-colors ${
+                hasGhin ? 'bg-white text-ink border border-line' : 'bg-transparent text-ink-2 border border-transparent'
               }`}
             >
               I have a GHIN
@@ -100,8 +103,8 @@ export function OnboardingPage() {
                 setHasGhin(false)
                 setError('')
               }}
-              className={`flex-1 min-h-12 rounded-full text-[16px] font-medium border ${
-                !hasGhin ? 'bg-ink text-cream border-ink' : 'bg-transparent text-ink border-ink/20'
+              className={`min-h-12 rounded-full text-body font-medium transition-colors ${
+                !hasGhin ? 'bg-white text-ink border border-line' : 'bg-transparent text-ink-2 border border-transparent'
               }`}
             >
               I don’t have a GHIN
@@ -109,8 +112,8 @@ export function OnboardingPage() {
           </div>
 
           {hasGhin ? (
-            <label className="block mt-6">
-              <span className="text-[16px] font-medium text-ink">GHIN index</span>
+            <label className="block mt-8">
+              <span className="text-small font-medium text-ink">GHIN index</span>
               <input
                 inputMode="decimal"
                 value={indexText}
@@ -119,14 +122,14 @@ export function OnboardingPage() {
                   setError('')
                 }}
                 placeholder="18.4"
-                className="mt-2 block w-full min-h-14 rounded-2xl bg-paper-2 px-4 text-[22px] text-ink outline-none border border-transparent focus:border-olive"
+                className="field"
                 autoComplete="off"
               />
             </label>
           ) : (
-            <div className="mt-6">
-              <p className="text-[16px] font-medium text-ink">About how do you play?</p>
-              <div className="mt-3 grid gap-2">
+            <div className="mt-8">
+              <p className="text-small font-medium text-ink">About how do you play?</p>
+              <div className="mt-2 grid gap-2">
                 {ESTIMATES.map((item) => (
                   <button
                     key={item.value}
@@ -135,39 +138,37 @@ export function OnboardingPage() {
                       setEstimate(item.value)
                       setError('')
                     }}
-                    className={`min-h-14 rounded-2xl px-4 text-left border ${
-                      estimate === item.value
-                        ? 'bg-ink text-cream border-ink'
-                        : 'bg-cream text-ink border-paper-3'
-                    }`}
+                    aria-pressed={estimate === item.value}
+                    className="option"
                   >
-                    <span className="block text-[17px] font-medium">{item.label}</span>
-                    <span className={`block text-[14px] ${estimate === item.value ? 'text-cream/80' : 'text-ink-soft'}`}>
-                      {item.hint}
+                    <span>
+                      <span className="block text-body font-medium text-ink">{item.label}</span>
+                      <span className="block t-small">{item.hint}</span>
                     </span>
+                    <Check estimate={estimate === item.value} />
                   </button>
                 ))}
               </div>
             </div>
           )}
 
-          {error ? <p className="mt-4 text-[16px] text-ink">{error}</p> : null}
+          {error ? <p role="alert" className="mt-4 text-body text-ink">{error}</p> : null}
 
           <button
             type="button"
             onClick={onNextFromIndex}
-            className="mt-8 flex w-full items-center justify-center min-h-14 rounded-full bg-ink text-cream text-[18px] font-semibold"
+            className="btn-primary btn-lg mt-8"
           >
             Next
           </button>
         </div>
       ) : (
-        <div className="mt-4">
-          <h1 className="font-serif text-[34px] leading-tight text-ink">What usually goes wrong?</h1>
-          <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">
+        <div className="mt-12">
+          <h1 className="t-title">What usually goes wrong?</h1>
+          <p className="t-body mt-4">
             Pick every miss that sounds familiar. The plan will start with the one that costs you the most strokes.
           </p>
-          <div className="mt-5 grid gap-2">
+          <div className="mt-8 grid gap-2">
             {MISSES.map((miss) => {
               const on = misses.includes(miss.id)
               return (
@@ -179,23 +180,22 @@ export function OnboardingPage() {
                     toggleMiss(miss.id)
                     setError('')
                   }}
-                  className={`min-h-16 rounded-2xl px-4 py-3 text-left border ${
-                    on ? 'bg-ink text-cream border-ink' : 'bg-cream text-ink border-paper-3'
-                  }`}
+                  className="option"
                 >
-                  <span className="block text-[18px] font-medium">{miss.label}</span>
-                  <span className={`block text-[15px] mt-0.5 ${on ? 'text-cream/80' : 'text-ink-soft'}`}>
-                    {miss.hint}
+                  <span>
+                    <span className="block text-body font-medium text-ink">{miss.label}</span>
+                    <span className="block t-small mt-1">{miss.hint}</span>
                   </span>
+                  <Check estimate={on} square />
                 </button>
               )
             })}
           </div>
-          {error ? <p className="mt-4 text-[16px] text-ink">{error}</p> : null}
+          {error ? <p role="alert" className="mt-4 text-body text-ink">{error}</p> : null}
           <button
             type="button"
             onClick={onBuild}
-            className="mt-8 flex w-full items-center justify-center min-h-14 rounded-full bg-ink text-cream text-[18px] font-semibold"
+            className="btn-primary btn-lg mt-8"
           >
             Build my plan
           </button>
@@ -205,12 +205,26 @@ export function OnboardingPage() {
               setError('')
               setStep(1)
             }}
-            className="mt-3 flex w-full items-center justify-center min-h-12 text-[16px] text-ink-soft"
+            className="btn mt-2 w-full text-ink"
           >
             Back
           </button>
         </div>
       )}
     </div>
+  )
+}
+
+/** Selection indicator: a circle (single choice) or rounded square (multi-select). */
+function Check({ estimate: on, square = false }: { estimate: boolean; square?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`flex size-6 shrink-0 items-center justify-center border ${square ? 'rounded-md' : 'rounded-full'} ${
+        on ? 'border-green bg-green text-white' : 'border-line bg-white'
+      }`}
+    >
+      {on ? <CheckIcon size={16} strokeWidth={2} /> : null}
+    </span>
   )
 }

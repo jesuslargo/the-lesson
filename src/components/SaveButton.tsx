@@ -1,21 +1,21 @@
+import { Bookmark } from 'lucide-react'
+
 type Props = {
   saved: boolean
   onToggle: () => void
   label?: string
 }
 
+/** Secondary pill. Saved state uses the accent, per "green only for active states". */
 export function SaveButton({ saved, onToggle, label }: Props) {
   return (
     <button
       type="button"
       onClick={onToggle}
       aria-pressed={saved}
-      className={`min-h-12 px-4 rounded-full text-[16px] font-medium border transition-colors ${
-        saved
-          ? 'bg-olive text-cream border-olive'
-          : 'bg-transparent text-ink border-ink/20'
-      }`}
+      className={saved ? 'btn !px-3.5 border border-green bg-transparent text-green' : 'btn-secondary !px-3.5'}
     >
+      <Bookmark aria-hidden size={18} strokeWidth={1.5} fill={saved ? 'currentColor' : 'none'} />
       {saved ? 'Saved' : (label ?? 'Save')}
     </button>
   )

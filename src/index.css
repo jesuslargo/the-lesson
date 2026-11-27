@@ -1,35 +1,84 @@
 @import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
 
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("./assets/fonts/InstrumentSerif-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("./assets/fonts/InstrumentSerif-Italic.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
+/*
+  The Lesson design system
+  Base: Yrney design principles (Inter only, neutral ink + white surfaces, pills,
+  one card radius, hairlines instead of shadows, 8pt grid). The Lesson keeps its
+  own accent: deep course green, used only for the one primary action per screen
+  and for active states.
+*/
 @theme {
-  --color-ink: #1C1E14;
-  --color-ink-soft: #3A3D2C;
-  --color-paper: #F4F0E6;
-  --color-paper-2: #E9E4D6;
-  --color-paper-3: #DDD6C4;
-  --color-olive: #4A4D20;
-  --color-olive-deep: #2A2C1A;
-  --color-gold: #B8A060;
-  --color-gold-deep: #8C7840;
-  --color-slate: #6E7A8C;
-  --color-cream: #F7F3EB;
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-ink: #0f0f10;
+  --color-ink-2: #55565b;
+  --color-muted: #8a8b90;
+  --color-raised: #f7f7f7;
+  --color-subtle: #f1f1f1;
+  --color-line: #ececec;
+  --color-night: #0b0b0c;
+  --color-night-2: #2a2a2e;
+  --color-solid: #111111;
+  --color-green: #1e4d36;
+  --color-green-press: #173d2b;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Type scale: 40 / 28 / 20 / 16 / 14 */
+  --text-display: 40px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: 28px;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-heading: 20px;
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.012em;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-small: 14px;
+  --text-small--line-height: 1.4;
+
+  /* One card radius everywhere */
+  --radius-card: 16px;
+}
+
+@utility screen {
+  @apply min-h-dvh bg-white px-6 pb-8;
+  padding-top: calc(2rem + env(safe-area-inset-top, 0px));
+}
+@utility t-display { @apply text-display font-medium; }
+@utility t-title { @apply text-title font-medium text-ink; }
+@utility t-heading { @apply text-heading font-medium text-ink; }
+@utility t-body { @apply text-body text-ink-2; }
+@utility t-small { @apply text-small text-ink-2; }
+@utility kicker { @apply text-small font-medium text-ink-2; }
+
+/* One card radius (16px) everywhere. No shadows: raised surface + hairlines. */
+@utility card { @apply rounded-card bg-raised p-5; }
+@utility card-link { @apply block rounded-card bg-raised p-5 transition-colors active:bg-subtle; }
+
+/* Buttons: pills, 48px+ tap targets (56px for full-width), weight 500 */
+@utility btn { @apply inline-flex items-center justify-center gap-1.5 rounded-full px-5 min-h-12 text-body font-medium transition-colors select-none; }
+@utility btn-lg { @apply min-h-14 w-full; }
+@utility btn-primary { @apply btn bg-green text-white active:bg-green-press; }
+@utility btn-solid { @apply btn bg-solid text-white active:bg-night-2; }
+@utility btn-secondary { @apply btn border border-line bg-transparent text-ink active:bg-subtle; }
+@utility btn-secondary-dark { @apply btn border border-night-2 bg-transparent text-white active:bg-night-2; }
+@utility btn-text { @apply inline-flex min-h-12 items-center gap-1 text-body font-medium text-ink underline decoration-line decoration-1 underline-offset-4; }
+
+/* Selectable option row (onboarding, You) */
+@utility option { @apply flex w-full items-center justify-between gap-4 rounded-card border border-line bg-white px-6 py-4 text-left min-h-16 transition-colors; }
+@utility field { @apply mt-2 block w-full min-h-14 rounded-card border border-line bg-white px-4 text-heading text-ink outline-none focus:border-green; }
+
+@layer components {
+  .option[aria-pressed="true"] { border-color: var(--color-green); background: var(--color-raised); }
+  .hairline-list > * + * { border-top: 1px solid var(--color-line); }
 }
 
 * {
@@ -45,10 +94,13 @@ body,
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: #2A2C1A;
-  color: #1C1E14;
+  font-size: 16px;
+  line-height: 1.5;
+  background: #0b0b0c;
+  color: #0f0f10;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss03";
 }
 
 button,
@@ -63,11 +115,11 @@ textarea {
   margin: 0 auto;
   min-height: 100dvh;
   position: relative;
-  background: #F4F0E6;
+  background: #ffffff;
 }
 
 .pb-nav {
-  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
 }
 
 .safe-bottom {

@@ -1,20 +1,16 @@
 import { Link } from 'react-router-dom'
+import { ChevronRight } from 'lucide-react'
 import type { Coach } from '../types'
 
 export function CoachCard({ coach }: { coach: Coach }) {
   return (
-    <Link
-      to={`/coaches/${coach.id}`}
-      className="block rounded-2xl border border-paper-3 bg-cream p-4 min-h-16"
-    >
-      {coach.featured ? (
-        <p className="text-[12px] uppercase tracking-[0.14em] text-gold-deep">Featured coach (demo)</p>
-      ) : (
-        <p className="text-[12px] uppercase tracking-[0.14em] text-ink-soft">Coach</p>
-      )}
-      <h3 className="font-serif text-[24px] leading-tight mt-1 text-ink">{coach.name}</h3>
-      <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">{coach.bestFor}</p>
-      <p className="mt-3 text-[15px] font-medium text-ink">View profile</p>
+    <Link to={`/coaches/${coach.id}`} className="card-link flex items-center gap-4">
+      <div className="min-w-0 flex-1">
+        <p className="kicker">{coach.featured ? 'Featured coach (demo)' : 'Coach'}</p>
+        <h3 className="t-heading mt-2">{coach.name}</h3>
+        <p className="t-body mt-2">{coach.bestFor}</p>
+      </div>
+      <ChevronRight aria-hidden size={20} strokeWidth={1.5} className="shrink-0 text-ink-2" />
     </Link>
   )
 }

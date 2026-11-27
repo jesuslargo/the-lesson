@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Check, ChevronRight } from 'lucide-react'
 import { MISSES } from '../data/catalog'
 import { useAppState } from '../context/AppState'
 import { parseIndex } from '../lib/persist'
@@ -32,22 +33,22 @@ export function YouPage() {
   }
 
   return (
-    <div className="bg-paper min-h-dvh px-5 pt-8 pb-6 safe-top">
-      <h1 className="font-serif text-[36px] leading-tight text-ink">You</h1>
-      <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">
+    <div className="screen">
+      <h1 className="t-title">You</h1>
+      <p className="t-body mt-2">
         Your index and misses shape the plan. Change them anytime.
       </p>
 
-      <section className="mt-8">
-        <h2 className="font-serif text-[24px] text-ink">GHIN index</h2>
-        <p className="mt-1 text-[15px] text-ink-soft">
+      <section className="mt-12">
+        <h2 className="t-heading">GHIN index</h2>
+        <p className="t-small mt-1">
           Typed in by hand. Official GHIN sync is not in this prototype.
           {state.indexSource === 'estimate' && state.indexValue !== null
             ? ` You’re currently on an estimate of ${trimIndex(state.indexValue)}.`
             : null}
         </p>
         <label className="block mt-4">
-          <span className="text-[16px] font-medium text-ink">Index</span>
+          <span className="text-small font-medium text-ink">Index</span>
           <input
             inputMode="decimal"
             value={indexText}
@@ -56,23 +57,23 @@ export function YouPage() {
               setSavedNote('')
             }}
             placeholder="18.4"
-            className="mt-2 block w-full min-h-14 rounded-2xl bg-paper-2 px-4 text-[22px] text-ink outline-none border border-transparent focus:border-olive"
+            className="field"
             autoComplete="off"
           />
         </label>
         <button
           type="button"
           onClick={saveIndex}
-          className="mt-4 flex w-full items-center justify-center min-h-14 rounded-full bg-ink text-cream text-[17px] font-semibold"
+          className="btn-primary btn-lg mt-4"
         >
           Update my plan
         </button>
-        {savedNote ? <p className="mt-3 text-[16px] text-ink">{savedNote}</p> : null}
+        {savedNote ? <p role="status" className="mt-4 text-body text-ink">{savedNote}</p> : null}
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-[24px] text-ink">Your misses</h2>
-        <div className="mt-3 grid gap-2">
+      <section className="mt-12">
+        <h2 className="t-heading">Your misses</h2>
+        <div className="mt-4 grid gap-2">
           {MISSES.map((miss) => {
             const on = state.misses.includes(miss.id)
             return (
@@ -81,37 +82,46 @@ export function YouPage() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggleMiss(miss.id)}
-                className={`min-h-14 rounded-2xl px-4 py-3 text-left border ${
-                  on ? 'bg-ink text-cream border-ink' : 'bg-cream text-ink border-paper-3'
-                }`}
+                className="option !min-h-14"
               >
-                <span className="block text-[17px] font-medium">{miss.label}</span>
+                <span className="text-body font-medium text-ink">{miss.label}</span>
+                <span
+                  aria-hidden
+                  className={`flex size-6 shrink-0 items-center justify-center rounded-md border ${
+                    on ? 'border-green bg-green text-white' : 'border-line bg-white'
+                  }`}
+                >
+                  {on ? <Check size={16} strokeWidth={2} /> : null}
+                </span>
               </button>
             )
           })}
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-[24px] text-ink">Ask a Pro</h2>
+      <section className="mt-12">
+        <h2 className="t-heading">Ask a Pro</h2>
         <Link
           to="/ask"
-          className="mt-3 flex min-h-14 items-center justify-between rounded-2xl border border-paper-3 bg-cream px-4 text-[17px] font-medium"
+          className="card-link mt-4 flex min-h-14 items-center justify-between gap-4 !py-4"
         >
-          <span>Coming soon</span>
-          <span className="text-[15px] font-normal text-ink-soft">See how it will work</span>
+          <span>
+            <span className="block kicker">Coming soon</span>
+            <span className="block text-body font-medium text-ink mt-1">See how it will work</span>
+          </span>
+          <ChevronRight aria-hidden size={20} strokeWidth={1.5} className="text-ink-2" />
         </Link>
       </section>
 
-      <section className="mt-10 mb-4">
-        <h2 className="font-serif text-[24px] text-ink">Demo</h2>
-        <p className="mt-1 text-[15px] text-ink-soft">
+      <section className="mt-12">
+        <h2 className="t-heading">Demo</h2>
+        <p className="t-small mt-1">
           Clears your plan, saves, and index from this phone, and starts over at the welcome screen.
         </p>
         <button
           type="button"
           onClick={reset}
-          className="mt-4 flex w-full items-center justify-center min-h-14 rounded-full border border-ink/20 text-ink text-[17px] font-medium"
+          className="btn-secondary btn-lg mt-4"
         >
           Reset demo
         </button>
